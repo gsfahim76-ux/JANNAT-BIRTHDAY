@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Wish for Jannat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --primary-glow: #ff007f;
+            --secondary-glow: #00e5ff;
+            --text-color: #e0e0e0;
+            --text-highlight: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease-in-out, visibility 1.5s;
+            z-index: 1;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Background Animations */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary-glow);
+            border-radius: 50%;
+            opacity: 0;
+            animation: rise 15s infinite linear;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+        
+        #page-5-bg .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Content Styling */
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-highlight);
+            text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow);
+            animation: fadeInDown 1.5s forwards;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--text-color);
+            animation: fadeInUp 1.5s 0.5s forwards;
+            opacity: 0;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+        
+        .hidden-message {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s, transform 1s;
+            margin-top: 2rem;
+        }
+
+        .hidden-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Elements */
+        .action-button {
+            background: transparent;
+            border: 2px solid var(--primary-glow);
+            color: var(--text-highlight);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: 'Hind Siliguri', sans-serif;
+            margin-top: 2rem;
+            text-shadow: 0 0 5px var(--primary-glow);
+            box-shadow: 0 0 15px var(--primary-glow) inset, 0 0 10px var(--primary-glow);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1.5s 1s forwards;
+        }
+
+        .action-button:hover {
+            background: var(--primary-glow);
+            color: var(--dark-bg);
+            box-shadow: 0 0 25px var(--primary-glow);
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        /* Key Interaction - Page 1 */
+        .key-hole {
+            width: 100px;
+            height: 100px;
+            border: 3px solid var(--secondary-glow);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px var(--secondary-glow);
+            animation: pulse 2s infinite;
+        }
+        .key-hole:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--secondary-glow);
+        }
+        .key-hole svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--secondary-glow);
+            filter: drop-shadow(0 0 5px var(--secondary-glow));
+        }
+
+        /* Gift Box - Page 3 */
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            position: relative;
+            margin-top: 2rem;
+        }
+        .gift-lid {
+            width: 160px;
+            height: 40px;
+            background: #e60073;
+            position: absolute;
+            top: 0;
+            left: -5px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px #e60073;
+            transition: all 0.5s ease-in-out;
+            z-index: 2;
+        }
+        .gift-base {
+            width: 150px;
+            height: 120px;
+            background: var(--primary-glow);
+            position: absolute;
+            bottom: 0;
+            border-radius: 5px;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .gift-box.open .gift-lid {
+            transform: translateY(-80px) rotate(20deg);
+            opacity: 0;
+        }
+        
+        /* Final Page Animation */
+        #page-5 h1 {
+            font-size: 2rem;
+            animation: fadeInText 2s 0.5s forwards;
+            opacity: 0;
+        }
+        #page-5 p {
+            font-size: 1.5rem;
+            animation: fadeInText 2s 1.5s forwards;
+            opacity: 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes fadeInText { from { opacity: 0; filter: blur(10px); } to { opacity: 1; filter: blur(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation" id="page-1-bg"></div>
+
+    <!-- Page 1 -->
+    <div id="page-1" class="page active">
+        <h1>আমাদের গল্পের শুরু...</h1>
+        <h2 id="page-1-subtitle">click here baby</h2>
+        <div id="page-1-interaction">
+            <div class="key-hole" onclick="revealMessage(1)">
+                <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,8A2,2 0 0,1 14,10A2,2 0 0,1 12,12A2,2 0 0,1 10,10A2,2 0 0,1 12,8M12,14C15.31,14 18,16.69 18,20H6C6,16.69 8.69,14 12,14Z" /></svg>
+            </div>
+        </div>
+        <div id="page-1-message" class="hidden-message">
+            <p>2022 sal jokhon amader prothom kotha hoyesilo oidin ki jante ami j tomar husband?oidin jodi ami jantam j tomi amr wife kotoi na valo hoto bolo jak 1st ai ato kiso na boli osikkihto to mathai abr na dhukte pare tomar amr bola kinto sesh hoinai aro ache </p>
+            <button class="action-button" onclick="changePage(2)">aikhane click koro</button>
+        </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page-2" class="page">
+        <h1>je year a tomi amr hole</h1>
+        <h2>২০২৫ সাল... amar life er sobcheye sundor year ।</h2>
+        <div id="page-2-message" class="hidden-message">
+            <p>ai year ai amr life sobcheye valueable jinishta ami paisi so onk special year for me</p>
+            <button class="action-button" onclick="changePage(3)">jodi aro sunte chaw taile click koro</button>
+        </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div id="page-3" class="page">
+        <h1>YOUR BIRTHDAY
+16.11.25</h1>
+        <h2 id="page-3-subtitle">aita tomar jonno baby click koro</h2>
+        <div class="gift-box" id="gift" onclick="revealMessage(3)">
+            <div class="gift-lid"></div>
+            <div class="gift-base"></div>
+        </div>
+        <div id="page-3-message" class="hidden-message">
+            <p>happy birthday my baby ai birthday te to tomar shathe thakte parlam na sorry please next birthday theke shoro kore next life part er sob birthday te tomar kachei thakbo in sha alllah</p>
+            <button class="action-button" onclick="changePage(4)">tomar ki aro kiso sunte iccah kortese jannat?ok click koro</button>
+        </div>
+    </div>
+
+    <!-- Page 4 -->
+    <div id="page-4" class="page">
+        <h1>From my heart</h1>
+        <h2 id="page-4-subtitle">wanna feel my love baby?click here</h2>
+        <div id="page-4-interaction">
+            <button class="action-button" onclick="revealMessage(4)">Reveal Message</button>
+        </div>
+        <div id="page-4-message" class="hidden-message">
+            <p>ami jani tomi amk onk beshi valobasho amk amr moto kore bujhou sobsomoy aita tomi chara r keo parbe na aitao jani ami but ami janina kotota valobashte parc ai porjonto valobashar theke kosto mone hoi beshi dei tomak tai na? btw i cant express how much i love you baby</p>
+            <button class="action-button" onclick="changePage(5)">LAST from me</button>
+        </div>
+    </div>
+
+    <!-- Page 5 -->
+    <div id="page-5" class="page">
+        <div class="bg-animation" id="page-5-bg"></div>
+        <h1>Special from your baby ❤️</h1>
+        <p> Again Happy Birthday baby, আমি তোমাকে অনেক ভালোবাসি। তুমি সারাজীবন আমার জন্য ঠিক এভাবেই থেকে যেও, এর চেয়ে বেশি কিছু চাওয়ার নেই আমার।
+R khub taratari amr bou hoye eshe poro amr kache
+         FAHIM❤️JANNAT</p>
+    </div>
+
+    <script>
+        // Particle background effect
+        const bgAnimation = document.getElementById('page-1-bg');
+        const numberOfParticles = 30;
+        for (let i = 0; i < numberOfParticles; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.width = `${Math.random() * 5 + 2}px`;
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = `${Math.random() * 15}s`;
+            particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+            bgAnimation.appendChild(particle);
+        }
+
+        // Star background for final page
+        const starBg = document.getElementById('page-5-bg');
+        const numberOfStars = 100;
+        for (let i = 0; i < numberOfStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.top = `${Math.random() * 100}vh`;
+            star.style.animationDelay = `${Math.random() * 2}s`;
+            star.style.animationDuration = `${Math.random() * 2 + 1}s`;
+            starBg.appendChild(star);
+        }
+        
+        // Page transition logic
+        let currentPage = 1;
+        function changePage(page) {
+            const currentPageElement = document.getElementById(`page-${currentPage}`);
+            const nextPageElement = document.getElementById(`page-${page}`);
+
+            currentPageElement.classList.remove('active');
+            nextPageElement.classList.add('active');
+            
+            currentPage = page;
+
+            // Trigger animations on new page
+            if (page === 2) {
+                setTimeout(() => {
+                    document.getElementById('page-2-message').classList.add('show');
+                }, 1000);
+            }
+        }
+
+        // Interactive message reveal logic
+        function revealMessage(page) {
+            if (page === 1) {
+                document.getElementById('page-1-interaction').style.display = 'none';
+                document.getElementById('page-1-subtitle').style.display = 'none';
+                document.getElementById('page-1-message').classList.add('show');
+            } else if (page === 3) {
+                document.getElementById('gift').classList.add('open');
+                document.getElementById('page-3-subtitle').style.display = 'none';
+                setTimeout(() => {
+                    document.getElementById('page-3-message').classList.add('show');
+                }, 500);
+            } else if (page === 4) {
+                 document.getElementById('page-4-interaction').style.display = 'none';
+                 document.getElementById('page-4-subtitle').style.display = 'none';
+                 document.getElementById('page-4-message').classList.add('show');
+            }
+        }
+    </script>
+</body>
+</html>
